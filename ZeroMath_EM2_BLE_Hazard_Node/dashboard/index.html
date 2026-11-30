@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HardHatSafety – Hazard Telemetry</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Zero-Math EM2 Hazard Telemetry Node</h1>
+  <div class="bar"><span id="conn" class="pill off">Disconnected</span>
+  <button id="btnConnect">Connect</button><button id="btnDisc" disabled>Disconnect</button>
+  <button id="btnSample" disabled>Sample now</button><button id="btnClear" disabled>Clear / re-arm</button></div></header>
+<main>
+  <section class="cards">
+    <div class="card"><h2>Hazard</h2><div id="hazard" class="big NORMAL">—</div><div id="bits" class="sub">—</div></div>
+    <div class="card"><h2>Temperature</h2><div id="temp" class="big">—</div><div class="sub">°C</div></div>
+    <div class="card"><h2 id="envLabel">Pressure</h2><div id="env" class="big">—</div><div id="envUnit" class="sub">hPa</div></div>
+    <div class="card"><h2>Accel (raw LSB, ±2 g)</h2><div id="acc" class="mid">—</div><div id="tilt" class="sub">tilt: —</div></div>
+  </section>
+  <section class="charts"><div class="card"><h2>Temperature trend</h2><canvas id="cT" width="520" height="150"></canvas></div>
+  <div class="card"><h2 id="cEnvT">Pressure trend</h2><canvas id="cP" width="520" height="150"></canvas></div></section>
+  <section class="two">
+    <div class="card"><h2>Event history</h2><div class="scroll"><table id="events"><thead><tr><th>#</th><th>Time</th><th>Type</th><th>State</th><th>Flags</th><th>Uptime</th></tr></thead><tbody></tbody></table></div>
+      <button id="btnCsv">Export CSV</button></div>
+    <div class="card"><h2>Diagnostics</h2><dl id="diag"><dt>Device uptime</dt><dd id="d_up">—</dd><dt>GPIO IRQs</dt><dd id="d_irq">—</dd>
+      <dt>Main-loop wake-ups</dt><dd id="d_wake">—</dd><dt>Env samples</dt><dd id="d_smp">—</dd><dt>I²C errors / recovered</dt><dd id="d_i2c">—</dd>
+      <dt>MPU6050 WHO_AM_I</dt><dd id="d_mpu">—</dd><dt>Env sensor ID</dt><dd id="d_env">—</dd><dt>Sensor status</dt><dd id="d_stat">—</dd></dl>
+      <h2>Log</h2><pre id="log"></pre></div>
+  </section>
+</main>
+<script src="app.js"></script></body></html>

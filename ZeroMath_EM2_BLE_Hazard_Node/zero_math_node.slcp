@@ -1,0 +1,53 @@
+# Studio project descriptor (hand-written from SoC-Empty conventions; NOT generator-verified).
+# If Studio rejects a component id, create from "Bluetooth - SoC Empty" and install the same components by name.
+project_name: zero_math_em2_hazard_node
+label: Zero-Math EM2 BLE Hazard Node
+description: MPU6050 wake-on-motion INT -> EM2 wake -> BLE hazard telemetry (BMP280 or SHT31)
+package: Bluetooth
+quality: experimental
+sdk: {id: simplicity_sdk, version: 2025.6.3}
+author: Project
+component:
+  - {id: bluetooth_stack}
+  - {id: bluetooth_feature_connection}
+  - {id: bluetooth_feature_gatt}
+  - {id: bluetooth_feature_gatt_server}
+  - {id: bluetooth_feature_legacy_advertiser}
+  - {id: bluetooth_feature_system}
+  - {id: gatt_configuration}
+  - {id: power_manager}
+  - {id: sleeptimer}
+  - {id: emlib_gpio}
+  - {id: app_log}
+  - {id: app_assert}
+  - {id: iostream_usart, instance: [vcom]}
+  - {id: i2cspm, instance: [qwiic]}
+  - {id: brd4314a}
+  - {id: bgm220pc22hna}
+  - {id: sl_system}
+  - {id: device_init}
+source:
+  - {path: firmware/app/app.c}
+  - {path: firmware/drivers/i2c_bus.c}
+  - {path: firmware/drivers/mpu6050.c}
+  - {path: firmware/drivers/bmp280.c}
+  - {path: firmware/drivers/bmp280_comp.c}
+  - {path: firmware/drivers/sht31.c}
+  - {path: firmware/irq/gpio_irq.c}
+  - {path: firmware/power/power_mgr.c}
+  - {path: firmware/processing/hazard_classifier.c}
+  - {path: firmware/ble/ble_codec.c}
+  - {path: firmware/ble/ble_telemetry.c}
+include:
+  - {path: config}
+  - {path: firmware/app}
+  - {path: firmware/drivers}
+  - {path: firmware/irq}
+  - {path: firmware/power}
+  - {path: firmware/processing}
+  - {path: firmware/ble}
+config_file:
+  - {path: gatt/gatt_configuration.btconf, directory: btconf}
+configuration:
+  - {name: SL_POWER_MANAGER_LOWEST_EM_ALLOWED, value: 2}
+  - {name: SL_BOARD_ENABLE_VCOM, value: 1}
